@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Find Your Advocacy Link · Grad-itude Galore</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #1a3a5c 0%, #2d6a9f 60%, #1e4e78 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 16px 60px;
+    }
+
+    /* Header */
+    .header {
+      text-align: center;
+      margin-bottom: 36px;
+      color: #fff;
+    }
+
+    .header .campaign-name {
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      opacity: 0.75;
+      margin-bottom: 8px;
+    }
+
+    .header h1 {
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+
+    .header p {
+      font-size: 15px;
+      opacity: 0.8;
+      max-width: 420px;
+      margin: 0 auto;
+      line-height: 1.5;
+    }
+
+    /* Card */
+    .card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 36px 32px;
+      width: 100%;
+      max-width: 480px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+    }
+
+    .field {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #444;
+      margin-bottom: 7px;
+      letter-spacing: 0.02em;
+    }
+
+    select, input[type="email"] {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid #ddd;
+      border-radius: 8px;
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      color: #333;
+      background: #fafafa;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+
+    select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23888' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      padding-right: 38px;
+      cursor: pointer;
+    }
+
+    select:focus, input[type="email"]:focus {
+      outline: none;
+      border-color: #FC4E03;
+      box-shadow: 0 0 0 3px rgba(252,78,3,0.12);
+      background: #fff;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 14px;
+      background: #FC4E03;
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+      margin-top: 4px;
+    }
+
+    .btn:hover { background: #e04400; }
+    .btn:active { transform: scale(0.98); }
+
+    /* Result */
+    .result {
+      display: none;
+      margin-top: 24px;
+      padding-top: 24px;
+      border-top: 1.5px solid #eee;
+    }
+
+    .result.visible { display: block; }
+
+    .result-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: #444;
+      margin-bottom: 8px;
+    }
+
+    .result-name {
+      font-size: 15px;
+      font-weight: 600;
+      color: #1a3a5c;
+      margin-bottom: 12px;
+    }
+
+    .url-row {
+      display: flex;
+      gap: 8px;
+      align-items: stretch;
+      margin-bottom: 10px;
+    }
+
+    .url-box {
+      flex: 1;
+      padding: 10px 12px;
+      border: 1.5px solid #ddd;
+      border-radius: 8px;
+      font-size: 13px;
+      color: #333;
+      background: #f5f5f5;
+      word-break: break-all;
+      font-family: 'Inter', sans-serif;
+      line-height: 1.4;
+    }
+
+    .copy-btn {
+      padding: 10px 14px;
+      background: #1a3a5c;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.2s;
+      flex-shrink: 0;
+    }
+
+    .copy-btn:hover { background: #2d6a9f; }
+    .copy-btn.copied { background: #2a9d5c; }
+
+    /* Multiple matches */
+    .multi-result { margin-bottom: 6px; }
+    .multi-result .result-label { margin-bottom: 4px; }
+
+    /* Error */
+    .error {
+      display: none;
+      margin-top: 16px;
+      padding: 12px 14px;
+      background: #fff3f0;
+      border: 1.5px solid #ffd0c0;
+      border-radius: 8px;
+      color: #c0380a;
+      font-size: 14px;
+      line-height: 1.4;
+    }
+
+    .error.visible { display: block; }
+
+    /* Footer */
+    .footer {
+      margin-top: 28px;
+      text-align: center;
+      color: rgba(255,255,255,0.55);
+      font-size: 13px;
+    }
+
+    .footer a {
+      color: rgba(255,255,255,0.7);
+      text-decoration: none;
+    }
+
+    .footer a:hover { color: #fff; }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="campaign-name">Grad-itude Galore · Casey University</div>
+    <h1>Find Your Advocacy Link</h1>
+    <p>Select a fund and enter your email to get your unique personalized link to share with your network.</p>
+  </div>
+
+  <div class="card">
+    <div class="field">
+      <label for="fund">Which fund would you like to advocate for?</label>
+      <select id="fund">
+        <option value="">— Select a fund —</option>
+        <option value="senior-scholarship-fund">Senior Scholarship Fund</option>
+        <option value="parents-fund">Parents Fund</option>
+        <option value="annual-fund">Annual Fund</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="email">Your email address</label>
+      <input type="email" id="email" placeholder="you@example.com" />
+    </div>
+
+    <button class="btn" onclick="findLink()">Get My Link</button>
+
+    <div class="error" id="error"></div>
+    <div class="result" id="result"></div>
+  </div>
+
+  <div class="footer">
+    Powered by <a href="https://givecampus.com" target="_blank">GiveCampus</a>
+  </div>
+
+  <script>
+    const BASE_URL = 'https://gvcmps-stg.herokuapp.com/schools/CaseyUniversity/grad-itude-galore/pages/';
+
+    const FUNDS = {
+      'senior-scholarship-fund': 'Senior Scholarship Fund',
+      'parents-fund': 'Parents Fund',
+      'annual-fund': 'Annual Fund',
+    };
+
+    // Advocate data: email -> array of {name, param}
+    // Multiple entries per email when the same address has multiple advocate accounts
+    const ADVOCATES = {
+      'craig@testing.org':                    [{ name: 'Craig Andrews',             param: '191207' }],
+      'casey@givecampus.com':                 [{ name: 'Alumni Board',              param: '191149' },
+                                               { name: 'Ronda Recur',               param: '191151' },
+                                               { name: 'A Generous Senior Parent',  param: '191150' },
+                                               { name: 'Casey Fish',                param: '51047'  },
+                                               { name: 'Casey Fish',                param: '195709' },
+                                               { name: 'Casey Fish',                param: '196389' }],
+      'brian@givecampus.com':                 [{ name: 'Brian Baker',               param: '191209' }],
+      'cori@givecampus.com':                  [{ name: 'Cori Cayton',               param: '187064' }],
+      'chipz@testing.org':                    [{ name: 'Chipz Fish',                param: '191208' }],
+      'casey.fish5@gmail.com':                [{ name: 'Casey Fish',                param: '51042'  },
+                                               { name: 'Casey Fish',                param: '191230' }],
+      'jessi@givecampus.com':                 [{ name: 'Jessi Lazaroff',            param: '88231'  }],
+      'dan@givecampus.com':                   [{ name: 'Dan Etinger',               param: '24338'  }],
+      'matt.lopez@testmail.org':              [{ name: 'Matthew Lopez',             param: '191211' }],
+      'rebecca.stein@example.net':            [{ name: 'Rebecca Stein',             param: '191218' }],
+      'julia.hernandez@testing.org':          [{ name: 'Julia Hernandez',           param: '191220' }],
+      'amanda.parker@example.com':            [{ name: 'Amanda Parker',             param: '191212' }],
+      'ryan.chen@samplemail.net':             [{ name: 'Ryan Chen',                 param: '191221' }],
+      'megan.rogers@test.org':                [{ name: 'Megan Rogers',              param: '191226' }],
+      'david.sharma@example.net':             [{ name: 'David Sharma',              param: '191225' }],
+      'olivia.brooks@example.com':            [{ name: 'Olivia Brooks',             param: '191222' }],
+      'kevin.wallace@testmail.org':           [{ name: 'Kevin Wallace',             param: '191223' }],
+      'mike.patel@fakemail.org':              [{ name: 'Michael Patel',             param: '191217' }],
+      'aroberts@demo.com':                    [{ name: 'Anthony Roberts',           param: '191219' }],
+      'ejones@testing.org':                   [{ name: 'Emily Jones',               param: '191216' }],
+      'lauren.davis@demo.org':                [{ name: 'Lauren Davis',              param: '191224' }],
+      'karen.nguyen@samplemail.com':          [{ name: 'Karen Nguyen',              param: '191214' }],
+      'diane@testing.org':                    [{ name: 'Diane Fish',                param: '192107' }],
+      'pete@testing.org':                     [{ name: 'Pete Brandon',              param: '191228' }],
+      'testing@test12343.org':                [{ name: 'Joe',                       param: '213015' }],
+      'wlax@testing.org':                     [{ name: "Women's Lacrosse",          param: '213016' }],
+      'lizabeth.schroeder@luettgen.info':     [{ name: 'Ozzie Cruickshank',         param: '91361'  }],
+    };
+
+    function findLink() {
+      const fund = document.getElementById('fund').value;
+      const email = document.getElementById('email').value.trim().toLowerCase();
+      const errorEl = document.getElementById('error');
+      const resultEl = document.getElementById('result');
+
+      // Reset
+      errorEl.className = 'error';
+      resultEl.className = 'result';
+      resultEl.innerHTML = '';
+
+      if (!fund) {
+        errorEl.textContent = 'Please select a fund first.';
+        errorEl.className = 'error visible';
+        return;
+      }
+
+      if (!email) {
+        errorEl.textContent = 'Please enter your email address.';
+        errorEl.className = 'error visible';
+        return;
+      }
+
+      const matches = ADVOCATES[email];
+      if (!matches) {
+        errorEl.innerHTML = "We couldn't find an advocate account associated with that email address. Please double-check your email, or contact your campaign coordinator for help.";
+        errorEl.className = 'error visible';
+        return;
+      }
+
+      const fundName = FUNDS[fund];
+
+      if (matches.length === 1) {
+        const { name, param } = matches[0];
+        const url = `${BASE_URL}${fund}?a=${param}`;
+        resultEl.innerHTML = `
+          <div class="result-label">Your personalized link for the <strong>${fundName}</strong>:</div>
+          <div class="result-name">Hi, ${name}!</div>
+          ${urlRow(url, param)}
+        `;
+      } else {
+        // Multiple advocate accounts for this email
+        resultEl.innerHTML = `
+          <div class="result-label" style="margin-bottom:12px">We found <strong>${matches.length} advocate accounts</strong> linked to your email for the <strong>${fundName}</strong>. Here are your links:</div>
+          ${matches.map(({ name, param }) => {
+            const url = `${BASE_URL}${fund}?a=${param}`;
+            return `<div class="multi-result">
+              <div class="result-label">${name}</div>
+              ${urlRow(url, param)}
+            </div>`;
+          }).join('')}
+        `;
+      }
+
+      resultEl.className = 'result visible';
+    }
+
+    function urlRow(url, param) {
+      const id = `url-${param}`;
+      return `
+        <div class="url-row">
+          <div class="url-box" id="${id}">${url}</div>
+          <button class="copy-btn" onclick="copyUrl('${id}', this)">Copy</button>
+        </div>
+      `;
+    }
+
+    function copyUrl(id, btn) {
+      const text = document.getElementById(id).textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        const orig = btn.textContent;
+        btn.textContent = 'Copied!';
+        btn.classList.add('copied');
+        setTimeout(() => {
+          btn.textContent = orig;
+          btn.classList.remove('copied');
+        }, 2000);
+      });
+    }
+
+    // Allow Enter key to submit
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') findLink();
+    });
+  </script>
+
+</body>
+</html>
