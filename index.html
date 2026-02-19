@@ -324,7 +324,7 @@
 
       const matches = ADVOCATES[email];
       if (!matches) {
-        errorEl.innerHTML = "We couldn't find an advocate account associated with that email address. Please double-check your email, or contact your campaign coordinator for help.";
+        errorEl.innerHTML = "We couldn't find an advocate account associated with that email address. Please double-check your email, or <a href='https://gvcmps-stg.herokuapp.com/schools/CaseyUniversity/signup?project_id=8151' target='_blank' style='color:#c0380a;font-weight:600;'>sign up as an advocate here</a>.";
         errorEl.className = 'error visible';
         return;
       }
